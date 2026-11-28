@@ -45,6 +45,8 @@ function showToast(message, type = "", duration = 3000) {
 //  Redirect unauthenticated → login.html
 //  Redirect authenticated login page → dashboard.html
 // ============================================================
+let dashboardInitialized = false;
+
 onAuthStateChanged(auth, user => {
   if (isDashboardPage) {
     if (!user) {
@@ -54,8 +56,11 @@ onAuthStateChanged(auth, user => {
       // Show email in navbar
       const emailEl = document.getElementById("adminEmail");
       if (emailEl) emailEl.textContent = user.email;
-      // Boot dashboard features
-      initDashboard();
+      // Boot dashboard features once
+      if (!dashboardInitialized) {
+        dashboardInitialized = true;
+        initDashboard();
+      }
     }
   }
 
@@ -190,7 +195,7 @@ function initProducts() {
   let isEditMode     = false;
   let currentPhotos  = [];   // Holds Base64 / URL strings for the product
 
-  // Client-side lightweight image compressor (resizes to max 800px width, 75% quality JPEG)
+  // Client-side lightweight image compressor (resizes to max 600px width, 65% quality JPEG to stay well below Firestore 1MB limit)
   function compressImageFile(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -200,13 +205,13 @@ function initProducts() {
         img.onerror = reject;
         img.onload = () => {
           const canvas = document.createElement("canvas");
-          const MAX_WIDTH = 800;
+          const MAX_WIDTH = 600;
           const scale = Math.min(1, MAX_WIDTH / img.width);
           canvas.width = Math.round(img.width * scale);
           canvas.height = Math.round(img.height * scale);
           const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          resolve(canvas.toDataURL("image/jpeg", 0.78));
+          resolve(canvas.toDataURL("image/jpeg", 0.65));
         };
         img.src = e.target.result;
       };
@@ -469,21 +474,23 @@ function initProducts() {
     );
   });
 
-  // ---- Real-time listener ----
-  const q = query(collection(db, "products"), orderBy("name"));
+  // ---- Real-time listener (fetch all and sort in JS so no doc is ever hidden) ----
+  const q = query(collection(db, "products"));
   onSnapshot(q, snapshot => {
-    allProducts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+    allProducts = snapshot.docs
+      .map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => (a.name || "").localeCompare(b.name || ""));
     // Re-apply any active search query
     const searchQ = productSearch.value.toLowerCase();
     renderProductList(searchQ
       ? allProducts.filter(p =>
-          p.name.toLowerCase().includes(searchQ) ||
+          (p.name || "").toLowerCase().includes(searchQ) ||
           (p.category || "").toLowerCase().includes(searchQ))
       : allProducts
     );
   }, err => {
     console.error("Products listener error:", err);
-    productsList.innerHTML = `<p class="empty-state" style="color:var(--clr-danger)">⚠️ Failed to load products.</p>`;
+    productsList.innerHTML = `<p class="empty-state" style="color:var(--clr-danger)">⚠️ Failed to load products: ${err.message}</p>`;
   });
 }
 
