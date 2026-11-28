@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RINOBI Admin Dashboard — Control Center</title>
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <link rel="stylesheet" href="../css/admin.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== ADMIN NAVBAR ===== -->
+  <header class="admin-nav">
+    <div class="admin-nav__inner">
+      <a href="../index.html" class="admin-nav__logo" title="View Storefront">
+        <img src="../logo.png" alt="RINOBI" class="admin-nav__logo-img" />
+        <span>RINOBI <span class="logo-sub">ADMIN</span></span>
+      </a>
+
+      <nav class="admin-nav__tabs">
+        <button class="tab-btn active" data-tab="products">⚡ Product Catalog</button>
+        <button class="tab-btn" data-tab="orders">📦 Live COD Orders</button>
+        <button class="tab-btn" data-tab="returns">🔄 Returned Products <span id="returnCount" class="badge" style="background:#e11d48; min-width:1.3rem; height:1.3rem; font-size:0.7rem;">0</span></button>
+      </nav>
+
+      <div class="admin-nav__user">
+        <a href="../index.html" class="btn btn--outline btn--sm" target="_blank" rel="noopener">Storefront ↗</a>
+        <span id="adminEmail" class="admin-email"></span>
+        <button id="logoutBtn" class="btn btn--danger btn--sm">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== TOAST ===== -->
+  <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+  <!-- ===== MAIN ===== -->
+  <main class="admin-main">
+
+    <!-- =========================================
+         TAB: PRODUCTS
+         ========================================= -->
+    <section id="tab-products" class="tab-panel active" aria-label="Product Management">
+
+      <div class="panel-grid">
+
+        <!-- ---- Add / Edit Product Form ---- -->
+        <div class="card">
+          <h2 class="card__title" id="productFormTitle">Deploy New Drop / Product</h2>
+
+          <div id="formAlert" class="alert hidden"></div>
+
+          <form id="productForm" class="product-form" novalidate>
+            <!-- Hidden field for editing -->
+            <input type="hidden" id="editProductId" />
+
+            <div class="form-group">
+              <label for="productName">Product Name *</label>
+              <input type="text" id="productName" placeholder="e.g. Cyberpunk Stealth Hoodie" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="productPrice">Price in INR (₹) *</label>
+                <input type="number" id="productPrice" placeholder="1499" min="0" step="0.01" required />
+              </div>
+              <div class="form-group">
+                <label for="productStock">Available Stock</label>
+                <input type="number" id="productStock" placeholder="50" min="0" step="1" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="productCategory">Category / Drop Tag</label>
+              <input type="text" id="productCategory" placeholder="e.g. Apparel, Tech Accessories, Stealth" />
+            </div>
+
+            <!-- Direct File Upload for Multiple Photos -->
+            <div class="form-group">
+              <label>Product Photos (Direct Device Upload - 2 to 5 photos)</label>
+              <div class="file-dropzone" id="dropzone">
+                <input type="file" id="productFileInput" multiple accept="image/*" class="file-input-hidden" />
+                <div class="dropzone-content">
+                  <span class="dropzone-icon">📁</span>
+                  <p><strong>Click to choose photos</strong> from your device</p>
+                  <small>Select 2-3 photos directly (PNG, JPG, WebP)</small>
+                </div>
+              </div>
+
+              <!-- Live Photo Previews Grid -->
+              <div id="imagePreviewGrid" class="image-preview-grid"></div>
+
+              <!-- Or Optional Web URLs -->
+              <details class="url-accordion">
+                <summary>Or paste image Web URLs</summary>
+                <textarea id="productImageUrls" rows="2" placeholder="Paste image URLs (one per line)"></textarea>
+              </details>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="productSubmitBtn" class="btn btn--primary">Deploy to RINOBI Store</button>
+              <button type="button" id="fillSampleBtn" class="btn btn--outline">⚡ Fill Sample Product</button>
+              <button type="button" id="cancelEditBtn" class="btn btn--outline hidden">Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- ---- Products List ---- -->
+        <div class="card">
+          <div class="card__title-row">
+            <h2 class="card__title">Live Products in Cloud</h2>
+            <span id="productCount" class="badge">0</span>
+          </div>
+
+          <div class="search-bar">
+            <input type="search" id="productSearch" placeholder="Search inventory drops..." />
+          </div>
+
+          <div id="productsList" class="products-list">
+            <p class="empty-state">Loading products from Firestore...</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================
+         TAB: LIVE ORDERS
+         ========================================= -->
+    <section id="tab-orders" class="tab-panel" aria-label="Live Orders">
+
+      <div class="card">
+        <div class="card__title-row">
+          <h2 class="card__title">📦 Live Cash on Delivery (COD) Orders</h2>
+          <span id="orderCount" class="badge">0</span>
+        </div>
+
+        <!-- Order Filters -->
+        <div class="order-filters">
+          <button class="filter-chip active" data-status="all">All Orders</button>
+          <button class="filter-chip" data-status="Pending">⏳ Pending Verification</button>
+          <button class="filter-chip" data-status="Confirmed">✅ Confirmed</button>
+          <button class="filter-chip" data-status="Shipped">🚚 Out for Delivery</button>
+          <button class="filter-chip" data-status="Delivered">📦 Delivered & Paid</button>
+        </div>
+
+        <div id="ordersList" class="orders-list">
+          <p class="empty-state">Listening to incoming orders in real-time...</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =========================================
+         TAB: RETURNED PRODUCTS
+         ========================================= -->
+    <section id="tab-returns" class="tab-panel" aria-label="Returned Products">
+
+      <div class="card">
+        <div class="card__title-row">
+          <h2 class="card__title">🔄 Returned Products & Doorstep Pickup Requests</h2>
+          <span id="returnPanelCount" class="badge">0</span>
+        </div>
+
+        <!-- Return Filters -->
+        <div class="order-filters" id="returnFilters">
+          <button class="filter-chip active" data-return-status="all">All Requests</button>
+          <button class="filter-chip" data-return-status="Pending Pickup">⏳ Pending Pickup</button>
+          <button class="filter-chip" data-return-status="Approved & Refunded">✅ Approved & Refunded</button>
+          <button class="filter-chip" data-return-status="Rejected">❌ Rejected</button>
+        </div>
+
+        <div id="returnsList" class="orders-list">
+          <p class="empty-state">Listening to return requests in real-time...</p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script type="module" src="../js/admin.js"></script>
+</body>
+</html>

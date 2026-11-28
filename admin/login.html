@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RINOBI Admin Portal — Sign In</title>
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <link rel="stylesheet" href="../css/admin.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body class="auth-page">
+
+  <div class="auth-card">
+    <!-- Brand Logo -->
+    <div class="auth-card__logo-wrap">
+      <img src="../logo.png" alt="RINOBI" class="auth-card__logo-img" />
+    </div>
+    <h1 class="auth-card__title">RINOBI ADMIN</h1>
+    <p class="auth-card__subtitle">Cloud Management & Live Order Dispatch</p>
+
+    <!-- Error Message -->
+    <div id="loginError" class="alert alert--error hidden" role="alert"></div>
+
+    <!-- Login Form -->
+    <form id="loginForm" class="auth-form" novalidate>
+      <div class="form-group">
+        <label for="email">Admin Email</label>
+        <input type="email" id="email" name="email" placeholder="admin@rinobi.com" autocomplete="email" required />
+      </div>
+      <div class="form-group">
+        <label for="password">Security Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required />
+          <button type="button" id="togglePwd" class="pwd-toggle" aria-label="Show password">👁️</button>
+        </div>
+      </div>
+      <button type="submit" id="loginBtn" class="btn btn--primary btn--full">Authorize Access ⚡</button>
+    </form>
+
+    <div class="auth-card__hint">
+      <p>Protected by Firebase Authentication.</p>
+      <a href="../index.html" class="back-link">← Return to Storefront</a>
+    </div>
+  </div>
+
+  <script type="module" src="../js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RINOBI | Futuristic Gear & Apparel • Cash on Delivery Only</title>
+  
+  <!-- SEO & Social Sharing Previews (WhatsApp, Instagram, Google) -->
+  <meta name="description" content="Shop high-performance futuristic apparel and tech lifestyle gear on RINOBI. 100% Cash on Delivery (COD) across India with zero upfront payment." />
+  <meta property="og:title" content="RINOBI — Next-Gen Storefront" />
+  <meta property="og:description" content="100% Cash on Delivery Only. Order your favorite products in seconds with zero advance payment." />
+  <meta property="og:image" content="logo.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="logo.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+
+  <!-- Fonts: Orbitron for futuristic headers, Plus Jakarta Sans for ultra-clean UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="rinobi-body">
+
+  <!-- Ambient background glow elements -->
+  <div class="ambient-glow ambient-glow--top"></div>
+  <div class="ambient-glow ambient-glow--bottom"></div>
+  <div class="grid-overlay"></div>
+
+  <!-- ===== TOP ANNOUNCEMENT BAR ===== -->
+  <div class="announcement-bar">
+    <div class="container announcement-bar__inner">
+      <span class="pulse-dot"></span>
+      <span class="announcement-text">
+        <strong>100% CASH ON DELIVERY (COD) ONLY</strong> • Zero Upfront Payment • Pay at Your Doorstep
+      </span>
+      <a href="https://www.instagram.com/rinobi_store" target="_blank" rel="noopener" class="announcement-link">
+        Follow @rinobi_store ↗
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== STICKY NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <!-- Brand Logo & Name -->
+      <a href="index.html" class="navbar__brand" aria-label="RINOBI Home">
+        <img src="logo.png" alt="RINOBI" class="navbar__logo-img" />
+        <span class="navbar__brand-text">RINOBI<span class="accent-dot">.</span></span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="navbar__nav">
+        <a href="#featured" class="nav-link">Featured</a>
+        <a href="#products" class="nav-link">Products</a>
+        <a href="#how-it-works" class="nav-link">How COD Works</a>
+        <button id="openReturnNavBtn" class="nav-link nav-btn-link">🔄 5-Day Returns</button>
+        <a href="#support" class="nav-link">Support</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="navbar__actions">
+        <a href="admin/login.html" class="btn btn--glass btn--sm admin-nav-pill" title="Open Admin Portal">
+          🔐 Admin Portal
+        </a>
+        <button id="openReturnHeaderBtn" class="btn btn--outline btn--sm">
+          🔄 5-Day Return
+        </button>
+        <button id="cartToggleBtn" class="cart-btn" aria-label="View Shopping Cart">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-label">Cart</span>
+          <span id="cartCount" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== TOAST NOTIFICATION CONTAINER ===== -->
+  <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="featured">
+    <div class="container hero__container">
+      <div class="hero__content">
+        <div class="hero__badge">
+          <span class="badge-icon">⚡</span>
+          <span>STRICTLY CASH ON DELIVERY • FAST DISPATCH</span>
+        </div>
+        
+        <h1 class="hero__title">
+          GEAR FOR THE <br />
+          <span class="neon-text">NEXT GENERATION.</span>
+        </h1>
+        
+        <p class="hero__subtitle">
+          Engineered for performance and future-forward aesthetics. 
+          No online cards, no UPI friction. Simply select your gear, enter your address, 
+          and pay cash when it arrives at your doorstep.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#products" class="btn btn--neon btn--lg">
+            <span>Explore Products</span>
+            <span class="btn-arrow">→</span>
+          </a>
+          <a href="#how-it-works" class="btn btn--glass btn--lg">
+            <span>How COD Works</span>
+          </a>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="hero__perks">
+          <div class="perk-item">
+            <span class="perk-icon">💵</span>
+            <div>
+              <strong>100% COD Available</strong>
+              <p>Pay cash upon delivery</p>
+            </div>
+          </div>
+          <div class="perk-item">
+            <span class="perk-icon">🔄</span>
+            <div>
+              <strong>5-Day Return Policy</strong>
+              <p>Easy doorstep pickup</p>
+            </div>
+          </div>
+          <div class="perk-item">
+            <span class="perk-icon">🚀</span>
+            <div>
+              <strong>Instant Ordering</strong>
+              <p>1-Click checkout flow</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero__image-card">
+          <div class="card-glow"></div>
+          <img src="logo.png" alt="RINOBI Emblem" class="hero__hero-logo" />
+          <div class="hero__floating-tag">
+            <span class="tag-status"></span>
+            <span>COD DIRECT DISPATCH</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS SECTION ===== -->
+  <section class="section how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">FRICTIONLESS ORDERING</span>
+        <h2 class="section-title">HOW CASH ON DELIVERY WORKS</h2>
+        <p class="section-subtitle">
+          Place your order in less than 30 seconds. Zero advance payments or card inputs required.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon">📦</div>
+          <h3 class="step-title">Choose Your Product</h3>
+          <p class="step-desc">
+            Explore our drops. Click <strong>"Quick Order (COD)"</strong> on any item to open the express order panel.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon">📍</div>
+          <h3 class="step-title">Submit Delivery Address</h3>
+          <p class="step-desc">
+            Enter your name, mobile number, and delivery address. No payment info or card details ever needed.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon">🤝</div>
+          <h3 class="step-title">Pay Cash on Arrival</h3>
+          <p class="step-desc">
+            Our courier delivers directly to your door. Verify your parcel and hand over cash to the delivery agent.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCTS CATALOG SECTION ===== -->
+  <section class="section products-section" id="products">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">CATALOG DROPS</span>
+        <h2 class="section-title">AVAILABLE PRODUCTS</h2>
+        <p class="section-subtitle">
+          Real-time inventory directly synchronized with the RINOBI database.
+        </p>
+      </div>
+
+      <!-- Controls: Category filter & Search -->
+      <div class="catalog-controls">
+        <div id="categoryFilter" class="category-filter" aria-label="Filter by category">
+          <button class="filter-btn active" data-category="all">All Drops</button>
+        </div>
+
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="productSearchInput" placeholder="Search RINOBI products..." />
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div id="productsGrid" class="products-grid">
+        <div class="catalog-loading">
+          <div class="spinner"></div>
+          <p>Connecting to RINOBI Cloud...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QUICK ORDER MODAL (1-CLICK COD CHECKOUT) ===== -->
+  <div id="quickOrderModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="quickOrderTitle">
+    <div class="modal modal--quick-order">
+      <div class="modal__header">
+        <div class="modal__title-group">
+          <span class="badge-cod">💵 100% CASH ON DELIVERY</span>
+          <h2 id="quickOrderTitle">Confirm COD Order</h2>
+        </div>
+        <button id="closeQuickOrderBtn" class="btn-icon" aria-label="Close modal">✕</button>
+      </div>
+
+      <!-- Selected Product Preview -->
+      <div class="quick-order-product" id="quickOrderProductPreview">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <div class="cod-banner">
+        <span class="cod-banner__icon">🛡️</span>
+        <div>
+          <strong>Pay ₹<span id="quickOrderTotalAmount">0.00</span> upon delivery</strong>
+          <p>No prepayment needed. Pay cash directly to the courier agent.</p>
+        </div>
+      </div>
+
+      <!-- Quick Delivery Form -->
+      <form id="quickOrderForm" class="rinobi-form" novalidate>
+        <div class="form-group">
+          <label for="qoName">Full Name *</label>
+          <input type="text" id="qoName" name="customerName" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="qoPhone">Mobile Phone Number (For Delivery Confirmation) *</label>
+          <input type="tel" id="qoPhone" name="phone" placeholder="e.g. +91 98765 43210" required />
+        </div>
+
+        <div class="form-group">
+          <label for="qoAddress">Complete Delivery Address & Landmark *</label>
+          <textarea id="qoAddress" name="address" rows="3" placeholder="House/Flat No., Street, Landmark, City, State" required></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="qoPincode">PIN / Postal Code *</label>
+            <input type="text" id="qoPincode" name="pincode" placeholder="e.g. 682001" required />
+          </div>
+          <div class="form-group">
+            <label for="qoQuantity">Quantity</label>
+            <div class="qty-stepper">
+              <button type="button" id="qoQtyDec" class="stepper-btn">−</button>
+              <input type="number" id="qoQuantity" value="1" min="1" max="10" readonly />
+              <button type="button" id="qoQtyInc" class="stepper-btn">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="qoNotes">Order / Landmark Notes <span class="optional">(Optional)</span></label>
+          <input type="text" id="qoNotes" name="notes" placeholder="Delivery time preference, gate code, etc." />
+        </div>
+
+        <button type="submit" id="qoSubmitBtn" class="btn btn--neon btn--full btn--lg">
+          <span>Confirm Cash on Delivery Order 🚀</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== CART SIDEBAR (FOR MULTI-ITEM COD) ===== -->
+  <aside id="cartSidebar" class="cart-sidebar" aria-label="Shopping Cart">
+    <div class="cart-sidebar__header">
+      <div class="cart-sidebar__title">
+        <h2>Your Bag</h2>
+        <span class="badge-cod-pill">COD ONLY</span>
+      </div>
+      <button id="closeCartBtn" class="btn-icon" aria-label="Close cart">✕</button>
+    </div>
+
+    <div id="cartItems" class="cart-items">
+      <div class="empty-cart-state">
+        <span class="empty-icon">🛍️</span>
+        <p>Your bag is empty.</p>
+        <a href="#products" class="btn btn--outline btn--sm" id="emptyCartBrowseBtn">Browse Drops</a>
+      </div>
+    </div>
+
+    <div id="cartFooter" class="cart-footer hidden">
+      <div class="cart-footer__cod-notice">
+        <span>💵 Cash on Delivery available for all items</span>
+      </div>
+      <div class="cart-footer__total">
+        <span>Total Payable (COD):</span>
+        <strong id="cartTotal">₹0.00</strong>
+      </div>
+      <button id="cartCheckoutBtn" class="btn btn--neon btn--full btn--lg">
+        Proceed to COD Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===== MULTI-ITEM COD CHECKOUT MODAL ===== -->
+  <div id="checkoutModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="cartCheckoutTitle">
+    <div class="modal">
+      <div class="modal__header">
+        <div class="modal__title-group">
+          <span class="badge-cod">💵 CASH ON DELIVERY</span>
+          <h2 id="cartCheckoutTitle">Complete Your Order</h2>
+        </div>
+        <button id="closeModalBtn" class="btn-icon" aria-label="Close">✕</button>
+      </div>
+
+      <form id="checkoutForm" class="rinobi-form" novalidate>
+        <div class="form-group">
+          <label for="customerName">Full Name *</label>
+          <input type="text" id="customerName" name="customerName" placeholder="Full legal name" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" name="phone" placeholder="Active mobile number" required />
+        </div>
+        <div class="form-group">
+          <label for="address">Delivery Address *</label>
+          <textarea id="address" name="address" rows="3" placeholder="Door No, Street, Landmark, City, State" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="pincode">PIN Code *</label>
+          <input type="text" id="pincode" name="pincode" placeholder="6-digit PIN code" required />
+        </div>
+        <div class="form-group">
+          <label for="notes">Delivery Instructions <span class="optional">(Optional)</span></label>
+          <textarea id="notes" name="notes" rows="2" placeholder="Special courier instructions..."></textarea>
+        </div>
+
+        <!-- Summary -->
+        <div class="order-summary-box">
+          <div class="order-summary-title">Order Items</div>
+          <ul id="orderSummaryList" class="order-summary-list"></ul>
+          <div class="order-summary-row total-row">
+            <span>Total Payable on Delivery:</span>
+            <strong id="orderSummaryTotal">₹0.00</strong>
+          </div>
+        </div>
+
+        <button type="submit" id="placeOrderBtn" class="btn btn--neon btn--full btn--lg">
+          Place Cash on Delivery Order 📦
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== ORDER SUCCESS CONFIRMATION MODAL ===== -->
+  <div id="orderSuccessModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal modal--success">
+      <div class="success-icon-wrap">
+        <span class="success-check">✓</span>
+      </div>
+      <h2 class="success-title">ORDER CONFIRMED!</h2>
+      <p class="success-subtitle">
+        Your order has been recorded in the RINOBI system. Our operations team will verify your address and dispatch it right away.
+      </p>
+
+      <div class="order-receipt" id="orderReceiptBox">
+        <div class="receipt-row">
+          <span>Purchase / Order ID:</span>
+          <strong id="receiptOrderId" style="color:var(--accent-cyan); font-size:1.05rem;">—</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Payment Method:</span>
+          <span class="badge-cod-pill">💵 Cash on Delivery</span>
+        </div>
+        <div class="receipt-row">
+          <span>Amount to Pay on Arrival:</span>
+          <strong class="receipt-total" id="receiptTotalAmount">₹0.00</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Deliver To:</span>
+          <span id="receiptCustomerInfo">—</span>
+        </div>
+      </div>
+      
+      <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:1.25rem; background:#f1f5f9; padding:0.6rem; border-radius:6px;">
+        💡 <strong>Note:</strong> Save your <strong>Purchase ID</strong> above. You can easily request a return or doorstep pickup <strong>within 5 days of delivery only</strong> using the "5-Day Return" option on our website.
+      </p>
+
+      <div class="success-actions">
+        <button id="closeSuccessModalBtn" class="btn btn--neon btn--full">Continue Shopping</button>
+        <a href="https://www.instagram.com/rinobi_store" target="_blank" rel="noopener" class="btn btn--glass btn--full">
+          DM us on Instagram @rinobi_store
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RETURN / EXCHANGE REQUEST MODAL ===== -->
+  <div id="returnModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="returnModalTitle">
+    <div class="modal">
+      <div class="modal__header">
+        <div class="modal__title-group">
+          <span class="badge-cod">🔄 5-DAY RETURN POLICY ONLY</span>
+          <h2 id="returnModalTitle">Request Return / Pickup</h2>
+        </div>
+        <button id="closeReturnModalBtn" class="btn-icon" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="cod-banner" style="background:#f0f9ff; border-color:#bae6fd;">
+        <span class="cod-banner__icon">🚚</span>
+        <div>
+          <strong style="color:var(--accent-cyan);">Strictly 5-Day Doorstep Return</strong>
+          <p>Return requests are accepted <strong>within 5 days of delivery only</strong>. Enter your Purchase ID below to schedule doorstep collection and cash refund.</p>
+        </div>
+      </div>
+
+      <form id="returnOrderForm" class="rinobi-form" novalidate>
+        <div class="form-group">
+          <label for="retOrderId">Purchase ID / Order ID *</label>
+          <input type="text" id="retOrderId" name="orderId" placeholder="e.g. #ABC12345 or full order ID from receipt" required />
+        </div>
+
+        <div class="form-group">
+          <label for="retCustomerName">Your Full Name *</label>
+          <input type="text" id="retCustomerName" name="customerName" placeholder="Name used while placing order" required />
+        </div>
+
+        <div class="form-group">
+          <label for="retPhone">Registered Mobile Phone Number *</label>
+          <input type="tel" id="retPhone" name="phone" placeholder="Phone number on order" required />
+        </div>
+
+        <div class="form-group">
+          <label for="retReason">Reason for Return *</label>
+          <select id="retReason" name="reason" class="rinobi-select" required>
+            <option value="" disabled selected>Select return reason...</option>
+            <option value="Size / Fit Issue">Size / Fit didn't match</option>
+            <option value="Damaged or Defective Item">Damaged or defective item received</option>
+            <option value="Received Wrong Item">Received wrong item / color</option>
+            <option value="Quality Not as Expected">Quality not as expected</option>
+            <option value="Changed Mind / Other">Changed mind / Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="retNotes">Detailed Notes / Pickup Instructions <span class="optional">(Optional)</span></label>
+          <textarea id="retNotes" name="notes" rows="3" placeholder="Tell us more about the issue or preferred pickup time..."></textarea>
+        </div>
+
+        <button type="submit" id="retSubmitBtn" class="btn btn--neon btn--full btn--lg">
+          <span>Submit Return Request 🔄</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER & SUPPORT SECTION ===== -->
+  <footer class="footer" id="support">
+    <div class="container footer__container">
+      <div class="footer__brand-col">
+        <div class="footer__brand">
+          <img src="logo.png" alt="RINOBI Logo" class="footer__logo-img" />
+          <span class="footer__brand-title">RINOBI<span class="accent-dot">.</span></span>
+        </div>
+        <p class="footer__tagline">
+          Futuristic aesthetics, uncompromising quality. Strictly Cash on Delivery across India.
+        </p>
+        <div class="footer__cod-guarantee">
+          <span class="shield-icon">🛡️</span>
+          <span>100% Cash on Delivery Guarantee • Zero Risk</span>
+        </div>
+      </div>
+
+      <div class="footer__links-col">
+        <h4 class="footer__heading">Navigation</h4>
+        <ul>
+          <li><a href="#featured">Featured</a></li>
+          <li><a href="#products">Products Catalog</a></li>
+          <li><a href="#how-it-works">How COD Works</a></li>
+          <li><button id="openReturnFooterBtn" class="footer-link-btn">🔄 5-Day Return Policy</button></li>
+          <li><a href="admin/login.html" class="admin-link">Admin Portal ↗</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__contact-col">
+        <h4 class="footer__heading">Connect & Support</h4>
+        <div class="contact-links">
+          <a href="https://www.instagram.com/rinobi_store" target="_blank" rel="noopener" class="contact-pill">
+            <span class="pill-icon">📸</span>
+            <span>Instagram: @rinobi_store</span>
+          </a>
+          <a href="mailto:rinobishop@gmail.com" class="contact-pill">
+            <span class="pill-icon">✉️</span>
+            <span>rinobishop@gmail.com</span>
+          </a>
+        </div>
+        <p class="cod-disclaimer">
+          <strong>5-Day Return Policy:</strong> Returns and doorstep pickups are accepted strictly within 5 days of delivery only. Cash on Delivery available for all orders with zero advance payment.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <p>&copy; 2026 RINOBI. All rights reserved.</p>
+        <p class="build-tag">Powered by RINOBI Cloud Architecture</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dark Cart Backdrop overlay -->
+  <div id="cartOverlay" class="cart-overlay hidden"></div>
+
+  <!-- Storefront JavaScript (ES Module) -->
+  <script type="module" src="js/store.js"></script>
+</body>
+</html>
